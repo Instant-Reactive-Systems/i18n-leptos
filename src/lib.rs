@@ -67,7 +67,12 @@ impl ReactiveMessage {
     ///
     /// This is a reactive read.
     pub fn value(&self) -> String {
-        self.msg.read().value.clone()
+        if !self.msg.is_disposed() {
+            self.msg.read().value.clone()
+        } else {
+            log::error!("i18n_leptos | reactive message signal disposed {:#?}", self.msg);
+            Default::default()
+        }
     }
 
     /// Returns the translated value of the message without tracking.
